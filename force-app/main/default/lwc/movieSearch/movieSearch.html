@@ -1,0 +1,32 @@
+<template>
+    <!-- filter section -->
+    <div class="filterStyle">
+        <lightning-layout horizontal-align="centre">
+
+            <lightning-layout-item  size="3" padding="around-small">
+                <lightning-combobox name="type" label="Type" value={selectedType} placeholder="Select Type" options={typeOptions} onchange={handleChange}></lightning-combobox>
+            </lightning-layout-item>
+
+            <lightning-layout-item  size="7" padding="around-small">
+                <lightning-input name="search" type="search" label="Enter Search Item" placeholder="Search for movie/series" is-loading={loading} onchange={handleChange}></lightning-input>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="2" padding="around-small"> 
+                <lightning-input type="number" name="pageno" label="page" onchange={handleChange} value={selectedPageNo} field-level-help="Range Between 1 to 100" min="1" max="100" step="1" message-when-range-underflow="Minimum Value Is 1" message-when-range-overflow="Max value is 100" ></lightning-input>
+            </lightning-layout-item>
+            
+        </lightning-layout>
+    </div>
+    <!-- display section -->
+    <template lwc:if={displaySearchResult}>
+    <div class="slds-var-m-top_large slds-scrollable_y displayStyle slds-box">
+        <lightning-layout horizontal-align="centre" multiple-rows="true">
+            <template for:each={searchResult} for:item="searchItem">
+                <lightning-layout-item size="3" padding="around-small" key={searchItem.imdbID}>
+                    <c-movie-tile movie={searchItem} selected-movie-id={selectedMovie} onselectedmovie={movieSelectedHandler}></c-movie-tile>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+    </div>
+    </template>
+</template>

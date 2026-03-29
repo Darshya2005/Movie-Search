@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "c:/Users/ROHIT/Movie Search App"
+    }
+  ],
+  "settings": {
+    "eslint.workingDirectories": [
+      "c:/Users/ROHIT/Movie Search App"
+    ],
+    "eslint.validate": [
+      "javascript",
+      "typescript"
+    ],
+    "eslint.options": {
+      "overrideConfigFile": "c:\\Users\\ROHIT\\Movie Search App\\.eslintrc.json"
+    }
+  }
+}
